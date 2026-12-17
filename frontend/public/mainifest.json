@@ -1,0 +1,17 @@
+{
+  "name": "Where’sMyMoney? - Pencatat Keuangan",
+  "short_name": "Where’sMyMoney?",
+  "description": "Aplikasi pencatat keuangan pribadi dengan multi-wallet, grafik arus kas, dan mode offline.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#F2F7F9",
+  "theme_color": "#2B6777",
+  "icons": [
+    {
+      "src": "/icons.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
