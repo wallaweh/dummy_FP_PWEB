@@ -2,14 +2,14 @@
 
 Aplikasi web pencatat keuangan pribadi (*Personal Finance Tracker*) berbasis **React (Vite) + Tailwind CSS**, **PHP REST API**, dan **MySQL**, dilengkapi dukungan **Progressive Web App (PWA)** agar tetap bisa digunakan saat *offline*.
 
-Proyek ini dibuat untuk memenuhi Final Project mata kuliah **Pemrograman Web**.
+Proyek ini dibuat untuk memenuhi Final Project mata kuliah **Pemrograman Web** (**Kelompok 20**).
 
 ## Anggota Kelompok
 
 | NRP | Nama | Fokus Kontribusi |
 | --- | --- | --- |
-| 5025251092 | Dhia Hiroyuki Prawira | [Backend API / Database] |
-| 5025251093 | Muhammad Hanif Musyafa | [Frontend SPA / PWA / Integrasi / Testing / Dokumentasi] |
+| 5025251092 | Dhia Hiroyuki Prawira | Backend API, Database, Testing & Dokumentasi |
+| 5025251093 | Muhammad Hanif Musyafa | Frontend SPA, PWA & Integrasi |
 
 ## Fitur Utama
 
@@ -22,15 +22,14 @@ Proyek ini dibuat untuk memenuhi Final Project mata kuliah **Pemrograman Web**.
   - Saldo dompet ikut berubah secara atomik (`mysqli_begin_transaction`) saat transaksi ditambah, diedit, atau dihapus.
   - Upload foto struk (`JPG`, `PNG`, atau `WEBP`, maks. 2 MB) dengan validasi *MIME type* menggunakan `finfo`.
 - **Visualisasi Data:** Grafik ringkasan keuangan di dashboard menggunakan Chart.js.
-- **Offline Support (PWA):** *Service Worker* (`sw.js`) untuk caching aset aplikasi dan *IndexedDB* (`offlineDb.js`) untuk antrean sinkronisasi saat koneksi terputus, didukung kolom `client_sync_id` agar transaksi *offline* tidak tersimpan ganda.
-- **Mode Mock (Opsional):** Frontend menyediakan saklar `USE_MOCK` di `frontend/src/services/api.js` untuk pengujian antarmuka tanpa backend aktif.
+- **Offline Support (PWA):** *Service Worker* (`sw.js`) untuk caching aset aplikasi dan *IndexedDB* (`offlineDB.js`) untuk antrean sinkronisasi saat koneksi terputus, didukung kolom `client_sync_id` agar transaksi *offline* tidak tersimpan ganda.
 
 ## Teknologi yang Digunakan
 
-- **Frontend:** React, Vite, Tailwind CSS, Chart.js, PWA (Web App Manifest, Service Worker, IndexedDB)
+- **Frontend:** React, Vite, Tailwind CSS, Chart.js, Lucide React, React Router, PWA (Web App Manifest, Service Worker, IndexedDB)
 - **Backend:** PHP (REST API prosedural dengan ekstensi `mysqli` *prepared statements*)
 - **Database:** MySQL / MariaDB (`utf8mb4_unicode_ci`)
-- **Lingkungan Lokal:** XAMPP (MySQL & PHP CLI), Node.js / npm
+- **Lingkungan Lokal:** XAMPP (MySQL & PHP CLI), Node.js / npm, dan opsional Cloudflare Tunnel (`cloudflared`) untuk pengujian PWA lewat HTTPS
 
 ## Struktur Folder
 
@@ -38,34 +37,62 @@ Proyek ini dibuat untuk memenuhi Final Project mata kuliah **Pemrograman Web**.
 FP_5025251092_5025251093_WheresMyMoney/
 ├── backend/
 │   ├── api/
-│   │   ├── auth.php            # Register, login, logout
-│   │   ├── categories.php      # CRUD kategori
-│   │   ├── transactions.php    # CRUD transaksi, filter, upload struk, sync ID
-│   │   └── wallets.php         # CRUD dompet
+│   │   ├── auth.php              # Register, login, logout
+│   │   ├── categories.php        # CRUD kategori
+│   │   ├── transactions.php      # CRUD transaksi, filter, upload struk, sync ID
+│   │   └── wallets.php           # CRUD dompet
 │   ├── config/
-│   │   └── database.php        # Pembacaan .env, CORS, koneksi MySQL, helper JSON
+│   │   └── database.php          # Pembacaan .env, CORS, koneksi MySQL, helper JSON
 │   ├── middleware/
-│   │   └── auth.php            # Validasi Bearer Token
+│   │   └── auth.php              # Validasi Bearer Token
 │   ├── tests/
-│   │   └── api_test.php        # Pengujian API otomatis via PHP CLI
+│   │   └── api_test.php          # Pengujian API otomatis via PHP CLI
 │   ├── uploads/
-│   │   └── .gitkeep            # Folder penyimpanan foto struk (isi di-ignore Git)
+│   │   └── .gitkeep              # Folder penyimpanan foto struk (isi di-ignore Git)
 │   ├── .env.example
-│   └── .env                    # Konfigurasi lokal (tidak di-commit)
+│   └── .env                      # Konfigurasi lokal (tidak di-commit)
 ├── database/
-│   ├── schema.sql              # Skema database & 4 tabel relasional
-│   └── seed.sql                # Data contoh opsional untuk akun demo
-├── docs/                       # Dokumentasi tambahan (jika ada)
+│   ├── schema.sql                # Skema database & 4 tabel relasional
+│   └── seed.sql                  # Data contoh opsional untuk akun demo
+├── docs/                         # Dokumentasi tambahan
 ├── frontend/
 │   ├── public/
-│   │   ├── manifest.json
-│   │   └── sw.js               # Service Worker PWA
-│   └── src/
-│       └── services/
-│           ├── api.js          # Integrasi REST API & toggle USE_MOCK
-│           └── offlineDb.js    # Penyimpanan antrean offline (IndexedDB)
+│   │   ├── favicon.svg
+│   │   ├── icons.svg
+│   │   ├── logo.png
+│   │   ├── manifest.json         # Web App Manifest PWA
+│   │   └── sw.js                 # Service Worker PWA
+│   ├── src/
+│   │   ├── assets/
+│   │   │   ├── hero.png
+│   │   │   ├── react.svg
+│   │   │   └── vite.svg
+│   │   ├── components/
+│   │   │   ├── Layout.jsx        # Shell navigasi & header dengan logo
+│   │   │   └── TransactionModal.jsx
+│   │   ├── pages/
+│   │   │   ├── Categories.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   └── Wallets.jsx
+│   │   ├── services/
+│   │   │   ├── api.js            # Klien REST API berbasis VITE_API_URL
+│   │   │   └── offlineDB.js      # Antrean offline berbasis IndexedDB
+│   │   ├── App.css
+│   │   ├── App.jsx               # Routing aplikasi
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .gitignore
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── README.md
+│   └── vite.config.js
 ├── .gitignore
-└── README.md
+├── README.md
+└── router.php                    # Opsional (lokal): router build produksi + API di satu port
 ```
 
 ## Skema Database (ERD)
@@ -124,6 +151,7 @@ erDiagram
 - XAMPP (pastikan layanan **MySQL** aktif; Apache diperlukan jika membuka phpMyAdmin)
 - Node.js & npm
 - Browser modern (Chrome / Edge)
+- *(Opsional)* `cloudflared` untuk pengujian PWA melalui HTTPS
 
 ### 2. Setup Database
 1. Buka phpMyAdmin (`http://localhost/phpmyadmin`).
@@ -135,45 +163,70 @@ erDiagram
    ```
    Ganti nilai `'TEMPEL_HASH_DISINI'` di `database/seed.sql` dengan hasil hash tersebut, lalu jalankan `seed.sql` di tab **SQL** phpMyAdmin.
 
-### 3. Konfigurasi & Jalankan Backend PHP
-1. Salin `backend/.env.example` menjadi `backend/.env`, lalu sesuaikan jika diperlukan:
-   ```ini
-   DB_HOST=localhost
-   DB_NAME=fp_financial_tracker
-   DB_USER=root
-   DB_PASS=
-   FRONTEND_URL=http://localhost:5173
-   ```
-2. Dari folder root proyek, jalankan server bawaan PHP:
+### 3. Konfigurasi Backend (`backend/.env`)
+Salin `backend/.env.example` menjadi `backend/.env`, lalu sesuaikan dengan lingkungan lokal:
+
+```ini
+DB_HOST=localhost
+DB_NAME=fp_financial_tracker
+DB_USER=root
+DB_PASS=
+FRONTEND_URL=http://localhost:5173
+```
+
+### 4. Jalankan Aplikasi
+
+#### Opsi A — Mode Development (Frontend & Backend Terpisah)
+1. **Terminal 1 (Backend PHP)** — dari folder root proyek:
    ```powershell
    C:\xampp\php\php.exe -S localhost:8000 -t backend
    ```
-   *(Ganti drive jika XAMPP tidak terpasang di `C:\`, atau cukup gunakan `php -S localhost:8000 -t backend` bila PHP sudah ada di PATH.)*
-3. Verifikasi di browser dengan membuka `http://localhost:8000/api/wallets.php`. Respons normal tanpa login adalah JSON `{"status":"error","message":"Token autentikasi tidak ditemukan"}`.
+   *(Ganti drive/path jika PHP berada di Laragon atau lokasi lain, atau cukup jalankan `php -S localhost:8000 -t backend` jika `php` sudah terdaftar di `PATH`.)*  
+   Verifikasi dengan membuka `http://localhost:8000/api/wallets.php` — respons normal tanpa login adalah JSON error `401` (`Token autentikasi tidak ditemukan`).
 
-### 4. Jalankan Frontend React
-Buka terminal kedua, lalu jalankan:
-
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-Pastikan konfigurasi di `frontend/src/services/api.js` mengarah ke backend lokal:
-
-```javascript
-const USE_MOCK = false;
-const API_BASE_URL = 'http://localhost:8000/api';
-```
-
-Akses aplikasi melalui URL yang ditampilkan Vite (default `http://localhost:5173`).
+2. **Terminal 2 (Frontend Vite)**:
+   ```powershell
+   cd frontend
+   npm install
+   npm run dev
+   ```
+   Secara default `frontend/src/services/api.js` menggunakan pola:
+   ```javascript
+   const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+   ```
+   Buka URL yang ditampilkan Vite (default `http://localhost:5173`).
 
 > **Catatan CORS:** `backend/config/database.php` mengizinkan origin dari `FRONTEND_URL` di `.env`, `http://localhost:5173`, dan `http://localhost:4173`. Jika Vite berjalan di port lain (misal `5174`), perbarui `FRONTEND_URL` di `backend/.env` atau daftar `$allowedOrigins`.
 
+#### Opsi B — Mode Build Produksi Satu Port (`router.php`) & Demo HTTPS
+Cocok untuk pengujian hasil build produksi sekaligus fitur PWA/offline tanpa masalah CORS lintas port:
+
+1. Buat file `frontend/.env.production` berisi:
+   ```ini
+   VITE_API_URL=/api
+   ```
+2. Build ulang frontend dari root proyek:
+   ```powershell
+   Remove-Item -Recurse -Force frontend\dist -ErrorAction SilentlyContinue
+   cd frontend
+   npm install
+   npm run build
+   cd ..
+   ```
+3. Pastikan file `router.php` tersedia di root proyek (meneruskan `/api/*` ke `backend/api/*` dan melayani file statis serta fallback SPA dari `frontend/dist/`), lalu jalankan server PHP:
+   ```powershell
+   C:\xampp\php\php.exe -S 127.0.0.1:8000 router.php
+   ```
+   Buka `http://127.0.0.1:8000` di browser. *(Lakukan *hard refresh* `Ctrl + Shift + R` jika Service Worker masih menyajikan cache lama.)*
+4. *(Opsional — Uji dari HP lewat HTTPS)* Buka terminal kedua lalu jalankan:
+   ```powershell
+   cloudflared tunnel --url [http://127.0.0.1:8000](http://127.0.0.1:8000)
+   ```
+   Buka URL `https://....trycloudflare.com` yang muncul di terminal. Penggunaan `127.0.0.1:8000` di kedua perintah menghindari kendala *Bad Gateway* akibat perbedaan IPv4/IPv6.
+
 ## Dokumentasi REST API
 
-Base URL lokal: `http://localhost:8000/api`
+Base URL lokal: `http://localhost:8000/api` (atau `/api` saat dijalankan melalui `router.php` dengan `VITE_API_URL=/api`).
 
 Seluruh endpoint selain `register` dan `login` wajib menyertakan header:
 
@@ -224,16 +277,16 @@ C:\xampp\php\php.exe backend/tests/api_test.php
 Skrip ini menjalankan 16 asersi otomatis yang mencakup penolakan `401` tanpa token, register/login/logout, CRUD dompet & kategori, kalkulasi saldo otomatis saat tambah/edit/hapus transaksi, dan pencegahan duplikat `client_sync_id`.
 
 ### 2. Pemeriksaan Build Produksi & Lighthouse
+Jika menggunakan `frontend/.env.production` dengan `VITE_API_URL=/api`, jalankan audit langsung terhadap build produksi melalui `router.php` (`http://127.0.0.1:8000`) agar endpoint API tetap aktif. *(Jika ingin menguji dengan `npm run preview` di port `4173`, pastikan `VITE_API_URL` mengarah ke `http://localhost:8000/api`.)*
+
 ```powershell
 cd frontend
 npm run build
-npm run preview
+cd ..
+C:\xampp\php\php.exe -S 127.0.0.1:8000 router.php
 ```
 
-Buka URL preview (biasanya `http://localhost:4173`), jalankan audit **Lighthouse** lewat DevTools (`F12`) pada kategori Accessibility, Best Practices, dan SEO.
-
-- **Skor Accessibility:** [Isi setelah pengujian]
-- **URL Deploy (jika ada):** [Isi URL HTTPS atau hapus baris ini]
+Buka URL lokal tersebut di Chrome/Edge, lalu jalankan audit **Lighthouse** lewat DevTools (`F12`) pada kategori Accessibility, Best Practices, dan SEO.
 
 ## Keamanan & Praktik Kode
 
@@ -249,7 +302,7 @@ Proyek ini dikembangkan dengan bantuan asisten AI sebagai pendukung teknis. Selu
 
 | Area | Penggunaan AI | Peninjauan & Pengujian |
 | --- | --- | --- |
-| Frontend & PWA | Membantu penyusunan komponen React/Tailwind, logika grafik, `api.js` (mode mock & live), `sw.js`, dan `offlineDb.js` | Diuji langsung di browser (`localhost:5173`) dan build Vite |
+| Frontend & PWA | Membantu penyusunan komponen React/Tailwind, logika grafik, `api.js` (integrasi REST API berbasis `VITE_API_URL`), `sw.js`, dan `offlineDB.js` | Diuji di browser (`localhost:5173` / `127.0.0.1:8000` via `router.php`) dan build Vite |
 | Backend PHP & SQL | Membantu menyusun skema `schema.sql`, `seed.sql`, middleware autentikasi token, endpoint REST API, dan `api_test.php` | Diverifikasi dengan phpMyAdmin, uji sintaks `php -l`, dan eksekusi skrip tes API |
-| Debugging & Git | Membantu melacak error `Failed to fetch` / `\vert`, pengaturan CORS, dan alur branching/remote sementara di Git | Diperbaiki dan diuji ulang di VS Code & terminal lokal |
-| Dokumentasi | Membantu penyusunan draf `README.md` | Disesuaikan dengan struktur dan detail kelompok sebelum dikumpulkan |
+| Debugging & Git | Membantu melacak error `Failed to fetch`, error *case-sensitivity* TypeScript (`TS 1261` pada `offlineDB.js`), typo `manifest.json`, pengaturan CORS, Cloudflare Tunnel, dan alur *branching* Git (`feat/frontend` terpisah dari backup lokal `review-dummy`) | Diperbaiki dan diuji ulang di VS Code & terminal lokal |
+| Dokumentasi | Membantu penyusunan dan pembaruan `README.md` | Disesuaikan dengan struktur dan detail kelompok sebelum dikumpulkan |
