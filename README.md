@@ -157,12 +157,8 @@ erDiagram
 1. Buka phpMyAdmin (`http://localhost/phpmyadmin`).
 2. Masuk ke tab **SQL**, lalu jalankan isi file `database/schema.sql`.
 3. Pastikan database `fp_financial_tracker` sudah memiliki tabel `users`, `wallets`, `categories`, dan `transactions`.
-4. *(Opsional)* Untuk mengisi data contoh akun demo (`demo@wheresmymoney.test`, password `password123`), buat hash password terlebih dahulu lewat terminal:
-   ```powershell
-   C:\xampp\php\php.exe -r "echo password_hash('password123', PASSWORD_DEFAULT) . PHP_EOL;"
-   ```
-   Ganti nilai `'TEMPEL_HASH_DISINI'` di `database/seed.sql` dengan hasil hash tersebut, lalu jalankan `seed.sql` di tab **SQL** phpMyAdmin.
-
+4. *(Opsional)* Untuk mengisi data contoh akun demo (`demo@wheresmymoney.test`), langsung jalankan `database/seed.sql` di tab **SQL** phpMyAdmin (file sudah berisi `@demo_hash` bcrypt, 3 dompet, 4 kategori, dan 7 transaksi demo). 
+   
 ### 3. Konfigurasi Backend (`backend/.env`)
 Salin `backend/.env.example` menjadi `backend/.env`, lalu sesuaikan dengan lingkungan lokal:
 
@@ -220,7 +216,7 @@ Cocok untuk pengujian hasil build produksi sekaligus fitur PWA/offline tanpa mas
    Buka `http://127.0.0.1:8000` di browser. *(Lakukan *hard refresh* `Ctrl + Shift + R` jika Service Worker masih menyajikan cache lama.)*
 4. *(Opsional — Uji dari HP lewat HTTPS)* Buka terminal kedua lalu jalankan:
    ```powershell
-   cloudflared tunnel --url [http://127.0.0.1:8000](http://127.0.0.1:8000)
+   cloudflared tunnel --url http://127.0.0.1:8000
    ```
    Buka URL `https://....trycloudflare.com` yang muncul di terminal. Penggunaan `127.0.0.1:8000` di kedua perintah menghindari kendala *Bad Gateway* akibat perbedaan IPv4/IPv6.
 
